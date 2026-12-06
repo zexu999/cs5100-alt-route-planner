@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+report/pv/
+*.pyc
+.ipynb_checkpoints/
+# course-provided materials not redistributed
+grader.py
+graderUtil.py
+grader-all.js
+CS_5100_HW3.pdf
+setup.sh
+submission.py

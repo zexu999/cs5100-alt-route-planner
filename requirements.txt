@@ -1,0 +1,8 @@
+osmium
+plotly
+pandas
+matplotlib
+numpy
+nbformat
+nbconvert
+ipykernel

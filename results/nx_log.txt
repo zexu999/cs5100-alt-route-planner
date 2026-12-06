@@ -1,0 +1,22 @@
+{
+ "networkx dijkstra": {
+  "ms_mean": 6.444407005328685,
+  "ms_median": 6.763875484466553
+ },
+ "networkx bidirectional dijkstra": {
+  "ms_mean": 5.1054962538182735,
+  "ms_median": 4.218374961055815
+ },
+ "networkx A* straight-line": {
+  "ms_mean": 3.1205541733652353,
+  "ms_median": 2.1016666432842612
+ },
+ "networkx A* ALT (k=8)": {
+  "ms_mean": 1.6667929338291287,
+  "ms_median": 1.234375056810677
+ },
+ "ours A* ALT (k=8)": {
+  "ms_mean": 3.83730661123991,
+  "ms_median": 2.6273125549778342
+ }
+}

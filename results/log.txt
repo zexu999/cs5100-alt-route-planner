@@ -1,0 +1,39 @@
+E1 {
+ "UCS": {
+  "nodes_mean": 5289.78,
+  "nodes_median": 5239.0,
+  "sec_mean": 0.017932172887958585
+ },
+ "A* straight-line": {
+  "nodes_mean": 1465.295,
+  "nodes_median": 1025.0,
+  "sec_mean": 0.0084763366880361
+ },
+ "A* ALT (k=8)": {
+  "nodes_mean": 442.43,
+  "nodes_median": 280.0,
+  "sec_mean": 0.0037442358501721174
+ }
+}
+E2 {'strategy': 'random', 'k': 2, 'nodes_mean': 1648.9, 'nodes_seeds': [1512.47, 1607.04, 1827.19], 'preprocess_s': 0.018851333297789097, 'memory_entries': 20810}
+E2 {'strategy': 'random', 'k': 4, 'nodes_mean': 1137.18, 'nodes_seeds': [983.01, 1430.49, 998.04], 'preprocess_s': 0.036587652983143926, 'memory_entries': 41620}
+E2 {'strategy': 'random', 'k': 8, 'nodes_mean': 706.4666666666667, 'nodes_seeds': [604.66, 745.84, 768.9], 'preprocess_s': 0.06998924973110358, 'memory_entries': 83240}
+E2 {'strategy': 'random', 'k': 16, 'nodes_mean': 410.2, 'nodes_seeds': [341.85, 428.52, 460.23], 'preprocess_s': 0.1424988470195482, 'memory_entries': 166480}
+E2 {'strategy': 'farthest', 'k': 2, 'nodes_mean': 1311.47, 'nodes_seeds': [1311.47], 'preprocess_s': 0.0352935001719743, 'memory_entries': 20810}
+E2 {'strategy': 'farthest', 'k': 4, 'nodes_mean': 708.66, 'nodes_seeds': [708.66], 'preprocess_s': 0.04846712504513562, 'memory_entries': 41620}
+E2 {'strategy': 'farthest', 'k': 8, 'nodes_mean': 489.2, 'nodes_seeds': [489.2], 'preprocess_s': 0.09143920801579952, 'memory_entries': 83240}
+E2 {'strategy': 'farthest', 'k': 16, 'nodes_mean': 355.16, 'nodes_seeds': [355.16], 'preprocess_s': 0.1697428331244737, 'memory_entries': 166480}
+E3 {'heuristic': 'straight-line', 'w': 1.0, 'nodes_mean': 1533.16, 'gap_mean_pct': 0.0, 'gap_max_pct': 0.0}
+E3 {'heuristic': 'straight-line', 'w': 1.2, 'nodes_mean': 871.17, 'gap_mean_pct': 1.0156973879436895, 'gap_max_pct': 6.9558519383587685}
+E3 {'heuristic': 'straight-line', 'w': 1.5, 'nodes_mean': 260.03, 'gap_mean_pct': 2.7436485653964744, 'gap_max_pct': 10.119994079432827}
+E3 {'heuristic': 'straight-line', 'w': 2.0, 'nodes_mean': 170.4, 'gap_mean_pct': 3.7610104527974415, 'gap_max_pct': 16.87954841303101}
+E3 {'heuristic': 'straight-line', 'w': 3.0, 'nodes_mean': 128.42, 'gap_mean_pct': 5.120261936572528, 'gap_max_pct': 19.381565518466353}
+E3 {'heuristic': 'ALT (k=8)', 'w': 1.0, 'nodes_mean': 489.2, 'gap_mean_pct': 0.0, 'gap_max_pct': 0.0}
+E3 {'heuristic': 'ALT (k=8)', 'w': 1.2, 'nodes_mean': 168.4, 'gap_mean_pct': 1.9140500533458555, 'gap_max_pct': 6.914051011944142}
+E3 {'heuristic': 'ALT (k=8)', 'w': 1.5, 'nodes_mean': 136.33, 'gap_mean_pct': 2.9482481915487813, 'gap_max_pct': 19.24816148993764}
+E3 {'heuristic': 'ALT (k=8)', 'w': 2.0, 'nodes_mean': 127.88, 'gap_mean_pct': 5.24071982036159, 'gap_max_pct': 27.048344552294665}
+E3 {'heuristic': 'ALT (k=8)', 'w': 3.0, 'nodes_mean': 118.95, 'gap_mean_pct': 7.066998390650271, 'gap_max_pct': 53.35302131809687}
+E4 {'UCS': {'nodes_mean': 5452.99, 'nodes_median': 5220.0, 'sec_mean': 0.019045276653487236}, 'A* straight-line': {'nodes_mean': 1588.38, 'nodes_median': 1071.0, 'sec_mean': 0.016398564653936774}, 'A* ALT (k=8)': {'nodes_mean': 554.44, 'nodes_median': 425.0, 'sec_mean': 0.009236681212205439}}
+landmark locations in component: 12
+E5 {'UCS': {'nodes_mean': 46709.2, 'nodes_median': 49405.5, 'sec_mean': 0.19477481517630318}, 'A* waypoint straight-line': {'nodes_mean': 6975.633333333333, 'nodes_median': 6246.0, 'sec_mean': 0.09012279169789204}, 'A* waypoint ALT (k=8)': {'nodes_mean': 3295, 'nodes_median': 2541.5, 'sec_mean': 0.05992086943394194}}
+done
