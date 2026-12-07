@@ -9,7 +9,9 @@ import math
 from typing import Dict, List, Optional, Sequence
 
 import matplotlib
-matplotlib.use("Agg")
+import sys
+if "ipykernel" not in sys.modules:  # scripts: no window; notebooks keep inline plots
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from alt import (ALT, PointToPoint, Scaled, StraightLine, WaypointALT,
