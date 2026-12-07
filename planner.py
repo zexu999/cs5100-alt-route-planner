@@ -114,7 +114,9 @@ class Planner:
                  f"({out['optimal_cost'] / 80:.1f} min walking at 80 m/min), "
                  f"{len(out['path']) - 1} road segments"]
         if out["waypoints"]:
-            lines.append(f"Visits {len(out['waypoints'])} waypoint(s), in the best order found.")
+            order = " -> ".join([self.label(out["start"])] + [self.label(n) for n in self.visit_order(out)]
+                                + [self.label(out["goal"])])
+            lines.append(f"Best order: {order}")
         lines.append("")
         lines.append(f"{'method':<26}{'nodes expanded':>16}{'time (ms)':>12}{'route (m)':>12}{'gap':>8}")
         base = next(iter(res.values()))["nodes"]
@@ -126,6 +128,19 @@ class Planner:
                      f"{self.lm.preprocess_seconds * 1000:.0f} ms, "
                      f"{self.lm.memory_entries:,} stored distances.")
         return "\n".join(lines)
+
+    def label(self, node: str) -> str:
+        """Readable place name for a node (landmark name, else coordinates)."""
+        for name, n in self.names.items():
+            if n == node:
+                return name.replace("_", " ").title()
+        g = self.map.geoLocations[node]
+        return f"{g.latitude:.4f},{g.longitude:.4f}"
+
+    def visit_order(self, out: dict) -> List[str]:
+        """Waypoints in the order the optimal route first reaches them."""
+        first = {n: i for i, n in reversed(list(enumerate(out["path"])))}
+        return sorted(out["waypoints"], key=lambda n: first.get(n, 1e9))
 
     def draw(self, out: dict, path_png: Optional[str] = None, show_methods=None):
         res = out["results"]
@@ -150,17 +165,29 @@ class Planner:
             ax.scatter([xs[n] for n in ex], [ys[n] for n in ex], s=2.2, c="#d95f02", linewidths=0)
             p = r["path"]
             ax.plot([xs[n] for n in p], [ys[n] for n in p], c="#1b4f9c", lw=1.8)
-            for lab, node, col in [("start", out["start"], "#1a9850"), ("goal", out["goal"], "#c51b7d")]:
-                ax.scatter([xs[node]], [ys[node]], s=55, c=col, zorder=5, edgecolors="k", linewidths=0.6)
+            ax.scatter([xs[out["start"]]], [ys[out["start"]]], s=55, c="#1a9850", zorder=5, edgecolors="k", linewidths=0.6)
+            ax.scatter([xs[out["goal"]]], [ys[out["goal"]]], s=55, c="#c51b7d", zorder=5, edgecolors="k", linewidths=0.6)
             for node in out["waypoints"]:
                 ax.scatter([xs[node]], [ys[node]], s=45, c="#fdae61", marker="D",
                            zorder=5, edgecolors="k", linewidths=0.6)
+            tags = [(out["start"], "S", "#1a9850", (5, 4)), (out["goal"], "G", "#c51b7d", (-13, -13))]
+            tags += [(n, str(k), "#8c4a00", (5, 4)) for k, n in enumerate(self.visit_order(out), 1)]
+            for n, code, col, off in tags:
+                ax.annotate(code, (xs[n], ys[n]), xytext=off, textcoords="offset points",
+                            fontsize=9, color=col, fontweight="bold", zorder=6,
+                            bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
             ax.set_title(f"{name}\n{r['nodes']:,} nodes expanded", fontsize=10)
             ax.set_aspect(1 / math.cos(math.radians(37.33)))
             ax.set_xticks([]); ax.set_yticks([])
             ax.set_xlim(*lim_x)
             ax.set_ylim(*lim_y)
-        fig.tight_layout()
+        key = [f"S = {self.label(out['start'])}"]
+        key += [f"{k} = {self.label(n)}" for k, n in enumerate(self.visit_order(out), 1)]
+        key += [f"G = {self.label(out['goal'])}"]
+        import textwrap
+        fig.text(0.5, 0.01, "\n".join(textwrap.wrap("   ·   ".join(k.replace(" ", "\u00a0") for k in key), 95)),
+                 ha="center", va="bottom", fontsize=9.5)
+        fig.tight_layout(rect=(0, 0.1, 1, 1))
         if path_png:
             fig.savefig(path_png, dpi=170)
         return fig

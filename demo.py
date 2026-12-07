@@ -13,8 +13,8 @@ def shot(title, call, fname, maps=None):
         text = P.report(out)
         fig = P.draw(out, None, maps)
         n = len(out["results"])
-        fig.set_size_inches(2.75 * n, 3.15)
-        fig.tight_layout()
+        fig.set_size_inches(2.75 * n, 3.4)
+        fig.tight_layout(rect=(0, 0.1, 1, 1))
         nlines = text.count("\n") + 1
         th = 0.2 * (nlines + 2) + 0.15
         w, h = fig.get_size_inches()
